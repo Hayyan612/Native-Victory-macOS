@@ -1,0 +1,509 @@
+# status	test	reason. Re-run only these: run.py <ASM dir> --from failures.tsv
+crash	Atomics/neg_atomic16.asm	exit -10
+crash	Atomics/neg_atomic32.asm	exit -10
+crash	Atomics/neg_atomic64.asm	exit -10
+crash	Atomics/not_atomic16.asm	exit -10
+crash	Atomics/not_atomic32.asm	exit -10
+crash	Atomics/not_atomic64.asm	exit -10
+crash	FEX_bugs/32bit_syscall.asm	exit -6 rt_trap: int 0x80
+crash	Primary/Primary_01_Atomic16.asm	exit -10
+crash	Primary/Primary_01_Atomic32.asm	exit -10
+crash	Primary/Primary_01_Atomic64.asm	exit -10
+crash	Primary/Primary_09_Atomic16.asm	exit -10
+crash	Primary/Primary_09_Atomic32.asm	exit -10
+crash	Primary/Primary_09_Atomic64.asm	exit -10
+crash	Primary/Primary_23_Atomic16.asm	exit -10
+crash	Primary/Primary_23_Atomic32.asm	exit -10
+crash	Primary/Primary_23_Atomic64.asm	exit -10
+crash	Primary/Primary_29_Atomic16.asm	exit -10
+crash	Primary/Primary_29_Atomic32.asm	exit -10
+crash	Primary/Primary_29_Atomic64.asm	exit -10
+crash	Primary/Primary_31_Atomic16.asm	exit -10
+crash	Primary/Primary_31_Atomic32.asm	exit -10
+crash	Primary/Primary_31_Atomic64.asm	exit -10
+crash	Primary/Primary_87_Atomic16.asm	exit -10
+crash	Primary/Primary_87_Atomic32.asm	exit -10
+crash	Primary/Primary_87_Atomic64.asm	exit -10
+crash	Primary/Primary_E0.asm	timeout
+crash	Primary/Primary_E1.asm	timeout
+crash	Primary/Primary_E8.asm	exit -6 rt: no fallback installed
+crash	Primary/Primary_FF_0_Atomic16.asm	exit -10
+crash	Primary/Primary_FF_0_Atomic32.asm	exit -10
+crash	Primary/Primary_FF_0_Atomic64.asm	exit -10
+crash	Primary/Primary_FF_1_Atomic16.asm	exit -10
+crash	Primary/Primary_FF_1_Atomic32.asm	exit -10
+crash	Primary/Primary_FF_1_Atomic64.asm	exit -10
+crash	PrimaryGroup/3_F7_02_3.asm	exit -10
+crash	PrimaryGroup/3_F7_03_2.asm	exit -10
+crash	TwoByte/0F_B0_3.asm	exit -10
+crash	TwoByte/0F_B0_4.asm	exit -10
+crash	TwoByte/0F_B0_5.asm	exit -10
+crash	TwoByte/0F_B0_6.asm	exit -10
+crash	TwoByte/0F_B0_7.asm	exit -10
+crash	TwoByte/0F_C0_Atomic16.asm	exit -10
+crash	TwoByte/0F_C0_Atomic32.asm	exit -10
+crash	TwoByte/0F_C0_Atomic64.asm	exit -10
+mismatch	DAZTest.asm	XMM1 want 0xcfffff40e00000 0xd1d2d3d4d5d6d7d8 0x0 0x0 got 0x108000040e00000 0xd1d2d3d4d5d6d7d8 0x0 0x0
+mismatch	FEX_bugs/cmpxchg16b.asm	[moved addresses] R13 want 0x20 got 0x3; R14 want 0x10dd4 got 0x0; R15 want 0x1 got 0x0
+mismatch	Flags/Shift.asm	[moved addresses] R12 want 0x55 got 0x0; R13 want 0x890 got 0x0; R14 want 0x55 got 0x0
+mismatch	OpSize/66_5B.asm	[moved addresses] XMM0 want 0x100000001 0x200000002 got 0x200000001 0x300000002
+mismatch	Primary/Primary_68.asm	[moved addresses] RBX want 0x51526162 got 0x0; RSP want 0xe0000014 got 0x71e0000008
+mismatch	Primary/Primary_6A_2.asm	[moved addresses] RAX want 0xff81 got 0x0; RSP want 0xe0000018 got 0x71e0000000
+mismatch	Primary/Primary_9E.asm	RAX want 0xffffffffffffd7ff got 0xffffffffffffc7ff
+mismatch	Primary/Primary_A7_qword.asm	[moved addresses] RAX want 0x9700 got 0x8700
+mismatch	Primary/Primary_A7_word.asm	[moved addresses] RAX want 0x1200 got 0x200
+mismatch	Primary/Primary_AE.asm	[moved addresses] RAX want 0x1200 got 0x200
+mismatch	Primary/Primary_C8_o16.asm	[moved addresses] RSP want 0xe0000fee got 0x71e0000fe8; RBP want 0xe0000ffe got 0x71e0000ff8
+mismatch	PrimaryGroup/5_FF_00_3.asm	[moved addresses] R8 want 0x5400 got 0x4400; R9 want 0x5400 got 0x4400; R10 want 0x5400 got 0x4400; R11 want 0x5400 got 0x4400
+mismatch	PrimaryGroup/5_FF_01_3.asm	[moved addresses] R8 want 0x9400 got 0x8400; R9 want 0x9400 got 0x8400; R10 want 0x9400 got 0x8400; R11 want 0x9400 got 0x8400
+mismatch	PrimaryGroup/5_FF_06.asm	[moved addresses] RBX want 0x5758000000006768 got 0x5758; RCX want 0xe0000016 got 0x71e0000010
+mismatch	SSE4a/extrq_imm.asm	XMM0 want 0x48510f254d2fa47f 0x0 0x30b556de1f6de86b 0x67d29af330ae762c got 0x48510f254d2fa47f 0x2b5774313a974886 0x30b556de1f6de86b 0x67d29af330ae762c; XMM1 want 0x0 0x0 0xb615b9533de8ad09 0xb76472a37404b890 got 0x0 0x67d29af330ae762c 0xb615b9533de8ad09 0xb76472a37404b890; XMM2 want 0x3615b9533de8ad09 0x0 0x24426b4c72f110ad 0x8a6789f2d415a567 got 0x3615b9533de8ad09 0xb76472a37404b890 0x24426b4c72f
+mismatch	SSE4a/extrq_variable.asm	XMM0 want 0x48510f254d2fa47f 0x0 0x30b556de1f6de86b 0x67d29af330ae762c got 0x48510f254d2fa47f 0x2b5774313a974886 0x30b556de1f6de86b 0x67d29af330ae762c; XMM1 want 0x0 0x0 0xb615b9533de8ad09 0xb76472a37404b890 got 0x0 0x67d29af330ae762c 0xb615b9533de8ad09 0xb76472a37404b890; XMM2 want 0x3615b9533de8ad09 0x0 0x24426b4c72f110ad 0x8a6789f2d415a567 got 0x3615b9533de8ad09 0xb76472a37404b890 0x24426b4c72f
+mismatch	SSE4a/insertq_imm.asm	XMM0 want 0xa7df8c2ad03e5be4 0x0 0x30b556de1f6de86b 0x67d29af330ae762c got 0xa7df8c2ad03e5be4 0x2b5774313a974886 0x30b556de1f6de86b 0x67d29af330ae762c; XMM1 want 0x30b556de1f6de86b 0x0 0xb615b9533de8ad09 0xb76472a37404b890 got 0x30b556de1f6de86b 0x67d29af330ae762c 0xb615b9533de8ad09 0xb76472a37404b890; XMM2 want 0xc1029b7f255b4cf4 0x0 0x24426b4c72f110ad 0x8a6789f2d415a567 got 0xc1029b7f255b4cf4 0x
+mismatch	SSE4a/insertq_variable.asm	XMM0 want 0x4142434445464748 0x0 0x30b556de1f6de86b 0x67d29af330ae762c got 0x4142434445464748 0x2b5774313a974886 0x30b556de1f6de86b 0x67d29af330ae762c; XMM1 want 0x30b556de1f6de86b 0x0 0xb615b9533de8ad09 0xb76472a37404b890 got 0x30b556de1f6de86b 0x67d29af330ae762c 0xb615b9533de8ad09 0xb76472a37404b890; XMM2 want 0xe162636465666768 0x0 0x24426b4c72f110ad 0x8a6789f2d415a567 got 0xe162636465666768 0x
+mismatch	SSELanePreservation/extrq_imm.asm	XMM0 want 0x1 0x0 0xccdbcfc31f3ff0f3 0x108390defebac4be got 0x1 0x7d7ccd8836d09fc2 0xccdbcfc31f3ff0f3 0x108390defebac4be; XMM1 want 0x43cc1ad6970b4549 0x0 0xef673dac6e4cbb7b 0x5b3d85d342718be9 got 0x43cc1ad6970b4549 0xbd7eb46a1278f793 0xef673dac6e4cbb7b 0x5b3d85d342718be9
+mismatch	SSELanePreservation/extrq_variable.asm	XMM0 want 0x125 0x0 0xccdbcfc31f3ff0f3 0x108390defebac4be got 0x125 0x7d7ccd8836d09fc2 0xccdbcfc31f3ff0f3 0x108390defebac4be
+mismatch	SSELanePreservation/insertq_imm.asm	XMM0 want 0xfdecd28fab3fa4a5 0x0 0xccdbcfc31f3ff0f3 0x108390defebac4be got 0xfdecd28fab3fa4a5 0x7d7ccd8836d09fc2 0xccdbcfc31f3ff0f3 0x108390defebac4be; XMM2 want 0x43cc1ad6970b 0x0 0xf793ef673dac6e4c 0xbb7b5b3d85d34271 got 0x43cc1ad6970b 0x4549bd7eb46a1278 0xf793ef673dac6e4c 0xbb7b5b3d85d34271
+mismatch	SSELanePreservation/insertq_variable.asm	XMM0 want 0xa4ecd28fab3fa4a5 0x0 0xccdbcfc31f3ff0f3 0x108390defebac4be got 0xa4ecd28fab3fa4a5 0x7d7ccd8836d09fc2 0xccdbcfc31f3ff0f3 0x108390defebac4be
+mismatch	TwoByte/0F_8B_16.asm	R15 want 0x1ab5b got 0x100d3ab5b
+mismatch	TwoByte/0F_A4.asm	[moved addresses] RAX want 0x4142434457584857 got 0x4142434445464857
+mismatch	TwoByte/0F_A5.asm	[moved addresses] RAX want 0x4142434457584857 got 0x4142434445464857
+mismatch	TwoByte/0F_AC.asm	[moved addresses] RAX want 0x4142434457585847 got 0x4142434445465847
+mismatch	TwoByte/0F_AD.asm	[moved addresses] RAX want 0x4142434457585847 got 0x4142434445465847
+mismatch	TwoByte/0F_B0_10.asm	[moved addresses] R15 want 0xffffffffffff9748 got 0xffffffffffff8748
+mismatch	TwoByte/0F_B0_8.asm	[moved addresses] R15 want 0x4142434445469748 got 0x4142434445468748
+mismatch	TwoByte/0F_B0_9.asm	[moved addresses] R15 want 0xffffffffffff9748 got 0xffffffffffff8748
+mismatch	VEX/vcvtps2dq_inexact.asm	XMM0 want 0x100000001 0x200000002 0x0 0x0 got 0x200000001 0x300000002 0x0 0x0; XMM3 want 0x100000001 0x200000002 0x100000001 0x200000002 got 0x200000001 0x300000002 0x200000001 0x300000002
+mismatch	VEX/vcvtps2ph_rd_mxcsr.asm	XMM2 want 0x7e007bff00003c00 0x0 0x0 0x0 got 0x7e007c0000003c00 0x0 0x0 0x0; XMM4 want 0x7e007bff00003c00 0xfc007c004300 0x0 0x0 got 0x7e007c0000003c00 0xfc007c004300 0x0 0x0; XMM6 want 0x7e007bff00003c00 0xfc007c004300 0x0 0x0 got 0x7e007c0000003c00 0xfc007c004300 0x0 0x0; XMM7 want 0x7e007bff00003c00 0xfc007c004300 0x0 0x0 got 0x7e007c0000003c00 0xfc007c004300 0x0 0x0
+mismatch	VEX/vcvtps2ph_ru_mxcsr.asm	XMM2 want 0x7e007c0000013c00 0x0 0x0 0x0 got 0x7e007c0000003c00 0x0 0x0 0x0; XMM3 want 0x1fc007c004300 0x0 0x0 0x0 got 0xfc007c004300 0x0 0x0 0x0; XMM4 want 0x7e007c0000013c00 0x1fc007c004300 0x0 0x0 got 0x7e007c0000003c00 0xfc007c004300 0x0 0x0; XMM6 want 0x7e007c0000013c00 0x1fc007c004300 0x0 0x0 got 0x7e007c0000003c00 0xfc007c004300 0x0 0x0; XMM7 want 0x7e007c0000013c00 0x1fc007c004300 0x0 0x0
+mismatch	VEX/vcvtps2ph_trunc_mxcsr.asm	XMM2 want 0x7e007bff00003c00 0x0 0x0 0x0 got 0x7e007c0000003c00 0x0 0x0 0x0; XMM4 want 0x7e007bff00003c00 0xfc007c004300 0x0 0x0 got 0x7e007c0000003c00 0xfc007c004300 0x0 0x0; XMM6 want 0x7e007bff00003c00 0xfc007c004300 0x0 0x0 got 0x7e007c0000003c00 0xfc007c004300 0x0 0x0; XMM7 want 0x7e007bff00003c00 0xfc007c004300 0x0 0x0 got 0x7e007c0000003c00 0xfc007c004300 0x0 0x0
+mismatch	VEX/vldmxcsr.asm	RAX want 0xffc0 got 0x1f80
+mismatch	VEX/vroundpd.asm	XMM5 want 0x0 0xbff0000000000000 0x0 0x0 got 0x0 0x8000000000000000 0x0 0x0; XMM6 want 0x3ff0000000000000 0x8000000000000000 0x0 0x0 got 0x0 0x8000000000000000 0x0 0x0; XMM13 want 0x0 0xbff0000000000000 0x0 0xbff0000000000000 got 0x0 0x8000000000000000 0x0 0x8000000000000000; XMM14 want 0x3ff0000000000000 0x8000000000000000 0x3ff0000000000000 0x8000000000000000 got 0x0 0x8000000000000000 0x0 0x800
+mismatch	VEX/vroundps.asm	XMM5 want 0xbf80000000000000 0xc00000003f800000 0x0 0x0 got 0x8000000000000000 0xc000000040000000 0x0 0x0; XMM6 want 0x800000003f800000 0xbf80000040000000 0x0 0x0 got 0x8000000000000000 0xc000000040000000 0x0 0x0; XMM7 want 0x8000000000000000 0xbf8000003f800000 0x0 0x0 got 0x8000000000000000 0xc000000040000000 0x0 0x0; XMM13 want 0xbf80000000000000 0xc00000003f800000 0xbf80000000000000 0xc00000003
+mismatch	VEX/vroundsd.asm	XMM6 want 0x3ff0000000000000 0xbfe0000000000000 0x0 0x0 got 0x0 0xbfe0000000000000 0x0 0x0
+mismatch	VEX/vroundss.asm	XMM6 want 0xbf0000003f800000 0xbfc000003fc00000 0x0 0x0 got 0xbf00000000000000 0xbfc000003fc00000 0x0 0x0
+nasm	FEX_bugs/nzcv_spill_enderlilies.asm	t.asm:14: error: symbol `__fex_entry.data_vecs' not defined t.asm:19: error: label `loop_top' changed during code generation (offset 0x100f -> 0x1007) [-w+error=label-redef-late] t.asm:41: error: labe
+unlifted	Atomics/adc_atomic16.asm	lift 0x1000: 0x1040: lock Adc
+unlifted	Atomics/adc_atomic32.asm	lift 0x1000: 0x1040: lock Adc
+unlifted	Atomics/adc_atomic64.asm	lift 0x1000: 0x1040: lock Adc
+unlifted	Atomics/sbb_atomic16.asm	lift 0x1000: 0x1040: lock Sbb
+unlifted	Atomics/sbb_atomic32.asm	lift 0x1000: 0x1040: lock Sbb
+unlifted	Atomics/sbb_atomic64.asm	lift 0x1000: 0x1040: lock Sbb
+unlifted	FEX_bugs/LargeRotatesForSmallSizes.asm	lift 0x1000: 0x1002: Stc
+unlifted	FEX_bugs/LargeRotatesForSmallSizes_More.asm	lift 0x1000: 0x10a2: Stc
+unlifted	FEX_bugs/LoopAddressSizeCheck.asm	lift 0x1000: 0x1012: no condition
+unlifted	FEX_bugs/SBCSmall.asm	lift 0x1000: 0x101e: Stc
+unlifted	FEX_bugs/SHLD_CF.asm	lift 0x1000: 0x100f: Clc
+unlifted	FEX_bugs/VectorShift_zero_256.asm	lift 0x10c0: 0x10c2: Clc
+unlifted	FEX_bugs/VectorShift_zero_avx_128.asm	lift 0x10c0: 0x10c2: Clc
+unlifted	FEX_bugs/adcx_size.asm	lift 0x1000: 0x1050: Clc
+unlifted	FEX_bugs/add_sub_carry.asm	lift 0x1000: 0x101e: Clc
+unlifted	FEX_bugs/add_sub_carry_2.asm	lift 0x1000: 0x101e: Clc
+unlifted	FEX_bugs/cmpxchg8b.asm	lift 0x1000: 0x105c: Cmpxchg8b
+unlifted	FEX_bugs/o16_leave.asm	lift 0x1000: 0x100f: Leave
+unlifted	FEX_bugs/o16_segmentpushpop.asm	lift 0x1000: 0x1000: Rdfsbase
+unlifted	FEX_bugs/prefetch_nop.asm	lift 0x1000: 0x1000: Reservednop
+unlifted	FEX_bugs/repeat_on_incdec.asm	lift 0x1000: 0x1011: Inc with lock/rep prefix
+unlifted	FEX_bugs/repne_bsr_bsf.asm	lift 0x1000: 0x104b: Bsr with lock/rep prefix
+unlifted	FEX_bugs/rotate_zero_extend_with_zero.asm	lift 0x1000: 0x107a: Rcl
+unlifted	FEX_bugs/tls_vector_element.asm	lift 0x1000: 0x100a: Wrgsbase
+unlifted	FEX_bugs/vgather_xmm4.asm	lift 0x1000: 0x101f: Vgatherdps
+unlifted	H0F38/66_10.asm	lift 0x11a0: 0x11a2: Retf
+unlifted	H0F38/66_14.asm	lift 0x11a0: 0x11a2: Retf
+unlifted	H0F38/66_15.asm	lift 0x11a0: 0x11a2: Retf
+unlifted	H0F38/adcx.asm	lift 0x1000: 0x1005: Clc
+unlifted	H0F38/sha1msg1.asm	lift 0x1000: 0x100e: Sha1msg1
+unlifted	H0F38/sha1msg2.asm	lift 0x1000: 0x100e: Sha1msg2
+unlifted	H0F38/sha1nexte.asm	lift 0x1000: 0x100e: Sha1nexte
+unlifted	H0F38/sha256msg1.asm	lift 0x1000: 0x100e: Sha256msg1
+unlifted	H0F38/sha256msg2.asm	lift 0x1000: 0x100e: Sha256msg2
+unlifted	H0F38/sha256rnds2.asm	lift 0x1000: 0x1012: Sha256rnds2
+unlifted	H0F3A/0_66_21.asm	lift 0x1000: 0x1076: Insertps
+unlifted	H0F3A/66_08.asm	lift 0x1000: 0x1007: Roundps
+unlifted	H0F3A/66_09.asm	lift 0x1000: 0x1007: Roundpd
+unlifted	H0F3A/66_0A.asm	lift 0x1000: 0x101f: Roundss
+unlifted	H0F3A/66_0B.asm	lift 0x1000: 0x101f: Roundsd
+unlifted	H0F3A/66_0C.asm	lift 0x1120: 0x1122: Clc
+unlifted	H0F3A/66_42.asm	lift 0x1000: 0x1027: Mpsadbw
+unlifted	H0F3A/sha1rnds4.asm	lift 0x1000: 0x100e: Sha1rnds4
+unlifted	MOVHPD.asm	lift 0x1000: 0x101f: Movhpd
+unlifted	Multiblock/InvalidBlockStateIsolation.asm	lift 0x1000: 0x1006: register FS
+unlifted	OpSize/66_12.asm	lift 0x1000: 0x1037: Movlpd
+unlifted	OpSize/66_13.asm	lift 0x1000: 0x1036: Movlpd
+unlifted	OpSize/66_16.asm	lift 0x1000: 0x100b: Movhpd
+unlifted	OpSize/66_17.asm	lift 0x1000: 0x100b: Movhpd
+unlifted	OpSize/66_51.asm	lift 0x1000: 0x10bc: Sqrtpd
+unlifted	OpSize/66_5A.asm	lift 0x1000: 0x1086: Cvtpd2ps
+unlifted	OpSize/66_5A_1.asm	lift 0x10f0: 0x10f2: Clc
+unlifted	OpSize/66_E6.asm	lift 0x1000: 0x106b: Cvttpd2dq
+unlifted	OpSize/66_E6_1.asm	lift 0x10f0: 0x10f2: Clc
+unlifted	OpSize/66_F7.asm	lift 0x1000: 0x1088: Maskmovdqu
+unlifted	Primary/Primary_10.asm	lift 0x1000: 0x1038: Clc
+unlifted	Primary/Primary_10_2.asm	lift 0x1000: 0x1038: Stc
+unlifted	Primary/Primary_10_3.asm	lift 0x1000: 0x1038: Clc
+unlifted	Primary/Primary_10_4.asm	lift 0x1000: 0x1038: Stc
+unlifted	Primary/Primary_18.asm	lift 0x1000: 0x1038: Clc
+unlifted	Primary/Primary_18_2.asm	lift 0x1000: 0x1038: Stc
+unlifted	Primary/Primary_18_3.asm	lift 0x1000: 0x1038: Clc
+unlifted	Primary/Primary_18_4.asm	lift 0x1000: 0x1038: Stc
+unlifted	Primary/Primary_8C.asm	lift 0x1000: 0x1005: register ES
+unlifted	Primary/Primary_8C_2.asm	lift 0x1000: 0x1005: register ES
+unlifted	Primary/Primary_8D.asm	lift 0x1000: 0x1025: 32-bit address size
+unlifted	Primary/Primary_8D_2.asm	lift 0x1000: 0x100e: 32-bit address size
+unlifted	Primary/Primary_98.asm	lift 0x1000: 0x1002: Cbw
+unlifted	Primary/Primary_98_2.asm	lift 0x1000: 0x100a: Cbw
+unlifted	Primary/Primary_9C.asm	lift 0x1000: 0x1012: Pushf
+unlifted	Primary/Primary_9D.asm	lift 0x1000: 0x1026: Pushf
+unlifted	Primary/Primary_A4_REPNE_Down.asm	lift 0x1000: 0x103a: Std
+unlifted	Primary/Primary_A4_REP_Down.asm	lift 0x1000: 0x103a: Std
+unlifted	Primary/Primary_A4_REP_Down_Overlapping.asm	lift 0x1000: 0x102d: Std
+unlifted	Primary/Primary_A5_REPNE_Down.asm	lift 0x1000: 0x103a: Std
+unlifted	Primary/Primary_A5_REP_Down.asm	lift 0x1000: 0x103a: Std
+unlifted	Primary/Primary_A5_dword.asm	lift 0x1000: 0x103a: Movsd
+unlifted	Primary/Primary_A5_dword_REPNE_Down.asm	lift 0x1000: 0x103a: Std
+unlifted	Primary/Primary_A5_dword_REP_Down.asm	lift 0x1000: 0x103a: Std
+unlifted	Primary/Primary_A5_qword_REPNE_Down.asm	lift 0x1000: 0x103e: Std
+unlifted	Primary/Primary_A5_qword_REP_Down.asm	lift 0x1000: 0x103e: Std
+unlifted	Primary/Primary_A6_REP_down.asm	lift 0x1000: 0x1043: Std
+unlifted	Primary/Primary_A6_REP_down_Equal.asm	lift 0x1000: 0x1043: Std
+unlifted	Primary/Primary_A6_down.asm	lift 0x1000: 0x1022: Std
+unlifted	Primary/Primary_A7_dword.asm	lift 0x1000: 0x1023: Cmpsd
+unlifted	Primary/Primary_A7_dword_down.asm	lift 0x1000: 0x1022: Std
+unlifted	Primary/Primary_A7_qword_down.asm	lift 0x1000: 0x1027: Std
+unlifted	Primary/Primary_A7_word_down.asm	lift 0x1000: 0x1022: Std
+unlifted	Primary/Primary_AA_REPNE_down.asm	lift 0x1000: 0x1036: Std
+unlifted	Primary/Primary_AA_REP_down.asm	lift 0x1000: 0x1036: Std
+unlifted	Primary/Primary_AB_dword.asm	lift 0x1000: 0x103c: Stosd
+unlifted	Primary/Primary_AB_dword_REPNE_down.asm	lift 0x1000: 0x1036: Std
+unlifted	Primary/Primary_AB_dword_REP_down.asm	lift 0x1000: 0x1036: Std
+unlifted	Primary/Primary_AB_qword_REPNE_down.asm	lift 0x1000: 0x103a: Std
+unlifted	Primary/Primary_AB_qword_REP_down.asm	lift 0x1000: 0x103a: Std
+unlifted	Primary/Primary_AB_word_REPNE_down.asm	lift 0x1000: 0x1036: Std
+unlifted	Primary/Primary_AB_word_REP_down.asm	lift 0x1000: 0x1036: Std
+unlifted	Primary/Primary_AC_REPNE_down.asm	lift 0x1000: 0x1036: Std
+unlifted	Primary/Primary_AC_REP_down.asm	lift 0x1000: 0x1036: Std
+unlifted	Primary/Primary_AD_REPNE_dword_down.asm	lift 0x1000: 0x104e: Std
+unlifted	Primary/Primary_AD_REPNE_qword_down.asm	lift 0x1000: 0x1086: Std
+unlifted	Primary/Primary_AD_REPNE_word_down.asm	lift 0x1000: 0x1036: Std
+unlifted	Primary/Primary_AD_REP_dword_down.asm	lift 0x1000: 0x104e: Std
+unlifted	Primary/Primary_AD_REP_qword_down.asm	lift 0x1000: 0x1086: Std
+unlifted	Primary/Primary_AD_REP_word_down.asm	lift 0x1000: 0x1036: Std
+unlifted	Primary/Primary_AE_REPNE_down.asm	lift 0x1000: 0x1032: Std
+unlifted	Primary/Primary_AE_REP_down.asm	lift 0x1000: 0x1032: Std
+unlifted	Primary/Primary_C9.asm	lift 0x101f: 0x1024: Leave
+unlifted	Primary/Primary_C9_o16.asm	lift 0x1026: 0x102b: Leave
+unlifted	Primary/Primary_D7.asm	lift 0x1000: 0x1000: Rdfsbase
+unlifted	Primary/Primary_E2.asm	lift 0x1000: 0x1010: no condition
+unlifted	Primary/Primary_E3.asm	lift 0x1000: 0x1014: no condition
+unlifted	Primary/Primary_E9.asm	invalid instruction reachable from the entry
+unlifted	Primary/Primary_F5.asm	lift 0x1000: 0x1000: Clc
+unlifted	Primary/Primary_F8.asm	lift 0x1000: 0x1000: Clc
+unlifted	Primary/Primary_F9.asm	lift 0x1000: 0x1000: Stc
+unlifted	Primary/Primary_FD.asm	lift 0x1000: 0x102b: Std
+unlifted	Primary/ROL_Flags.asm	lift 0x1000: 0x1000: Stc
+unlifted	Primary/ROR_Flags.asm	lift 0x1000: 0x1000: Stc
+unlifted	PrimaryGroup/1_80_02.asm	lift 0x1000: 0x1025: Clc
+unlifted	PrimaryGroup/1_80_02_2.asm	lift 0x1000: 0x1025: Clc
+unlifted	PrimaryGroup/1_80_03.asm	lift 0x1000: 0x1025: Clc
+unlifted	PrimaryGroup/1_80_03_2.asm	lift 0x1000: 0x1025: Clc
+unlifted	PrimaryGroup/1_81_02.asm	lift 0x1000: 0x1041: Clc
+unlifted	PrimaryGroup/1_81_02_2.asm	lift 0x1000: 0x1041: Clc
+unlifted	PrimaryGroup/1_81_03.asm	lift 0x1000: 0x1041: Clc
+unlifted	PrimaryGroup/1_81_03_2.asm	lift 0x1000: 0x1041: Clc
+unlifted	PrimaryGroup/1_83_02.asm	lift 0x1000: 0x1033: Clc
+unlifted	PrimaryGroup/1_83_02_2.asm	lift 0x1000: 0x1033: Clc
+unlifted	PrimaryGroup/1_83_03.asm	lift 0x1000: 0x1033: Clc
+unlifted	PrimaryGroup/1_83_03_2.asm	lift 0x1000: 0x1033: Clc
+unlifted	PrimaryGroup/2_C0_02.asm	lift 0x1000: 0x1014: Stc
+unlifted	PrimaryGroup/2_C0_02_2.asm	lift 0x1000: 0x1014: Stc
+unlifted	PrimaryGroup/2_C0_02_3.asm	lift 0x1000: 0x1014: Stc
+unlifted	PrimaryGroup/2_C0_02_4.asm	lift 0x1000: 0x101e: Stc
+unlifted	PrimaryGroup/2_C0_03.asm	lift 0x1000: 0x1014: Stc
+unlifted	PrimaryGroup/2_C0_03_2.asm	lift 0x1000: 0x1014: Stc
+unlifted	PrimaryGroup/2_C0_03_3.asm	lift 0x1000: 0x1014: Stc
+unlifted	PrimaryGroup/2_C0_03_4.asm	lift 0x1000: 0x101e: Stc
+unlifted	PrimaryGroup/2_D0_02.asm	lift 0x1000: 0x1014: Stc
+unlifted	PrimaryGroup/2_D0_02_2.asm	lift 0x1000: 0x101a: Stc
+unlifted	PrimaryGroup/2_D0_03.asm	lift 0x1000: 0x1014: Stc
+unlifted	PrimaryGroup/2_D0_03_2.asm	lift 0x1000: 0x101a: Stc
+unlifted	PrimaryGroup/2_D1_02.asm	lift 0x1000: 0x1014: Stc
+unlifted	PrimaryGroup/2_D1_02_2.asm	lift 0x1000: 0x1014: Stc
+unlifted	PrimaryGroup/2_D1_02_3.asm	lift 0x1000: 0x101e: Stc
+unlifted	PrimaryGroup/2_D1_02_4.asm	lift 0x1000: 0x101a: Stc
+unlifted	PrimaryGroup/2_D1_02_5.asm	lift 0x1000: 0x101a: Stc
+unlifted	PrimaryGroup/2_D1_02_6.asm	lift 0x1000: 0x1024: Stc
+unlifted	PrimaryGroup/2_D1_03.asm	lift 0x1000: 0x1014: Stc
+unlifted	PrimaryGroup/2_D1_03_2.asm	lift 0x1000: 0x1014: Stc
+unlifted	PrimaryGroup/2_D1_03_3.asm	lift 0x1000: 0x101e: Stc
+unlifted	PrimaryGroup/2_D1_03_4.asm	lift 0x1000: 0x101a: Stc
+unlifted	PrimaryGroup/2_D1_03_5.asm	lift 0x1000: 0x101a: Stc
+unlifted	PrimaryGroup/2_D1_03_6.asm	lift 0x1000: 0x1024: Stc
+unlifted	PrimaryGroup/2_D2_02.asm	lift 0x1000: 0x1019: Stc
+unlifted	PrimaryGroup/2_D2_02_2.asm	lift 0x1000: 0x101f: Stc
+unlifted	PrimaryGroup/2_D2_02_3.asm	lift 0x1000: 0x1019: Stc
+unlifted	PrimaryGroup/2_D2_03.asm	lift 0x1000: 0x1019: Stc
+unlifted	PrimaryGroup/2_D2_03_2.asm	lift 0x1000: 0x101f: Stc
+unlifted	PrimaryGroup/2_D2_03_3.asm	lift 0x1000: 0x1019: Stc
+unlifted	PrimaryGroup/2_D3_00_2.asm	lift 0x1000: 0x1054: Clc
+unlifted	PrimaryGroup/2_D3_00_3.asm	lift 0x1000: 0x1061: Clc
+unlifted	PrimaryGroup/2_D3_01_2.asm	lift 0x1000: 0x1059: Clc
+unlifted	PrimaryGroup/2_D3_01_3.asm	lift 0x1000: 0x1061: Clc
+unlifted	PrimaryGroup/2_D3_02.asm	lift 0x1000: 0x1019: Stc
+unlifted	PrimaryGroup/2_D3_02_2.asm	lift 0x1000: 0x1019: Stc
+unlifted	PrimaryGroup/2_D3_02_3.asm	lift 0x1000: 0x1023: Stc
+unlifted	PrimaryGroup/2_D3_02_4.asm	lift 0x1000: 0x1019: Stc
+unlifted	PrimaryGroup/2_D3_02_5.asm	lift 0x1000: 0x1019: Stc
+unlifted	PrimaryGroup/2_D3_03.asm	lift 0x1000: 0x1019: Stc
+unlifted	PrimaryGroup/2_D3_03_2.asm	lift 0x1000: 0x1019: Stc
+unlifted	PrimaryGroup/2_D3_03_3.asm	lift 0x1000: 0x1023: Stc
+unlifted	PrimaryGroup/2_D3_03_4.asm	lift 0x1000: 0x101f: Stc
+unlifted	PrimaryGroup/2_D3_03_5.asm	lift 0x1000: 0x101f: Stc
+unlifted	PrimaryGroup/2_D3_03_6.asm	lift 0x1000: 0x1029: Stc
+unlifted	PrimaryGroup/2_D3_03_7.asm	lift 0x1000: 0x1019: Stc
+unlifted	PrimaryGroup/2_D3_03_8.asm	lift 0x1000: 0x1019: Stc
+unlifted	PrimaryGroup/5_FF_05.asm	lift 0x1000: 0x100a: register CS
+unlifted	PrimaryGroup/5_FF_05_03_o32.asm	lift 0x102c: 0x1034: Retf
+unlifted	PrimaryGroup/5_FF_05_03_o32_imm.asm	lift 0x102c: 0x1034: Retf
+unlifted	PrimaryGroup/5_FF_05_03_o64.asm	lift 0x102c: 0x1034: Retf
+unlifted	PrimaryGroup/5_FF_05_03_o64_imm.asm	lift 0x102c: 0x1034: Retf
+unlifted	REP/F3_12.asm	lift 0x1000: 0x104f: Movsldup
+unlifted	REP/F3_16.asm	lift 0x1000: 0x104f: Movshdup
+unlifted	REP/F3_2A_1.asm	lift 0x10f0: 0x10f2: Clc
+unlifted	REP/F3_2B.asm	lift 0x1000: 0x1035: Movntss
+unlifted	REP/F3_2D.asm	lift 0x1000: 0x10a0: Cvtss2si
+unlifted	REP/F3_52.asm	lift 0x1000: 0x1040: Rsqrtss
+unlifted	REP/F3_52_2.asm	lift 0x1000: 0x1018: Rsqrtss
+unlifted	REP/F3_53.asm	lift 0x1000: 0x1018: Rcpss
+unlifted	REPNE/F2_12.asm	lift 0x1000: 0x104e: Movddup
+unlifted	REPNE/F2_2A_1.asm	lift 0x10f0: 0x10f2: Clc
+unlifted	REPNE/F2_2B.asm	lift 0x1000: 0x1035: Movntsd
+unlifted	REPNE/F2_2D.asm	lift 0x1000: 0x10ba: Cvtsd2si
+unlifted	REPNE/F2_2D_1.asm	lift 0x10d0: 0x10d2: Clc
+unlifted	REPNE/F2_5A_1.asm	lift 0x10f0: 0x10f2: Clc
+unlifted	REPNE/F2_E6.asm	lift 0x1000: 0x10a3: Cvtpd2dq
+unlifted	REPNE/F2_E6_1.asm	lift 0x1110: 0x1112: Clc
+unlifted	REPNE/F2_F0.asm	lift 0x1000: 0x1033: Lddqu
+unlifted	SSELanePreservation/cvtpd2dq.asm	lift 0x1000: 0x1018: Cvtpd2dq
+unlifted	SSELanePreservation/cvtpd2ps.asm	lift 0x1000: 0x1018: Cvtpd2ps
+unlifted	SSELanePreservation/cvttpd2dq.asm	lift 0x1000: 0x1018: Cvttpd2dq
+unlifted	SSELanePreservation/dppd.asm	lift 0x1000: 0x1026: Vdppd
+unlifted	SSELanePreservation/insertps.asm	lift 0x1000: 0x1020: Insertps
+unlifted	SSELanePreservation/lddqu.asm	lift 0x1000: 0x1010: Lddqu
+unlifted	SSELanePreservation/movddup.asm	lift 0x1000: 0x1018: Movddup
+unlifted	SSELanePreservation/movhpd.asm	lift 0x1000: 0x1018: Movhpd
+unlifted	SSELanePreservation/movhps.asm	lift 0x1000: 0x1018: Movhps
+unlifted	SSELanePreservation/movlpd.asm	lift 0x1000: 0x1018: Movlpd
+unlifted	SSELanePreservation/movlps.asm	lift 0x1000: 0x1018: Movlps
+unlifted	SSELanePreservation/movshdup.asm	lift 0x1000: 0x1010: Movshdup
+unlifted	SSELanePreservation/movsldup.asm	lift 0x1000: 0x1010: Movsldup
+unlifted	SSELanePreservation/mpsadbw.asm	lift 0x1000: 0x1020: Mpsadbw
+unlifted	SSELanePreservation/pcmpestrm.asm	lift 0x1000: 0x1034: Vpcmpestrm
+unlifted	SSELanePreservation/pcmpistrm.asm	lift 0x1000: 0x102a: Vpcmpistrm
+unlifted	SSELanePreservation/roundpd.asm	lift 0x1000: 0x1018: Roundpd
+unlifted	SSELanePreservation/roundps.asm	lift 0x1000: 0x1018: Roundps
+unlifted	SSELanePreservation/sha1msgx.asm	lift 0x1000: 0x1010: Sha1msg1
+unlifted	SSELanePreservation/sha1nexte.asm	lift 0x1000: 0x1008: Sha1nexte
+unlifted	SSELanePreservation/sha1rnds4.asm	lift 0x1000: 0x1008: Sha1rnds4
+unlifted	SSELanePreservation/sha256msgx.asm	lift 0x1000: 0x1010: Sha256msg1
+unlifted	SSELanePreservation/sha256rnds2.asm	lift 0x1000: 0x1010: Sha256rnds2
+unlifted	Secondary/06_XX_00.asm	lift 0x1000: 0x1028: Sldt
+unlifted	Secondary/06_XX_00_2.asm	lift 0x106a: 0x106f: Syscall
+unlifted	Secondary/07_XX_00.asm	lift 0x1000: 0x1000: Sgdt
+unlifted	Secondary/07_XX_04.asm	lift 0x1000: 0x1071: Smsw
+unlifted	Secondary/07_XX_05.asm	lift 0x1000: 0x1005: Serialize
+unlifted	Secondary/08_F2_04.asm	lift 0x1000: 0x1034: Bt with lock/rep prefix
+unlifted	Secondary/08_F2_04_2.asm	lift 0x1000: 0x1038: Bt with lock/rep prefix
+unlifted	Secondary/08_F3_04.asm	lift 0x1000: 0x102f: Bt with lock/rep prefix
+unlifted	Secondary/08_F3_04_2.asm	lift 0x1000: 0x1033: Bt with lock/rep prefix
+unlifted	Secondary/09_F3_07.asm	lift 0x1000: 0x1019: Rdpid
+unlifted	Secondary/09_XX_01.asm	lift 0x1000: 0x102e: Cmpxchg8b
+unlifted	Secondary/09_XX_01_10.asm	lift 0x1000: 0x102e: Cmpxchg8b
+unlifted	Secondary/09_XX_01_11.asm	lift 0x1000: 0x1042: Cmpxchg8b
+unlifted	Secondary/09_XX_01_12.asm	lift 0x1000: 0x1042: Cmpxchg8b
+unlifted	Secondary/09_XX_01_13.asm	lift 0x1000: 0x1042: Cmpxchg8b
+unlifted	Secondary/09_XX_01_15.asm	lift 0x1000: 0x1042: Cmpxchg8b
+unlifted	Secondary/09_XX_01_16.asm	lift 0x1000: 0x1053: Cmpxchg16b with lock/rep prefix
+unlifted	Secondary/09_XX_01_17.asm	lift 0x1000: 0x1053: Cmpxchg16b with lock/rep prefix
+unlifted	Secondary/09_XX_01_18.asm	lift 0x1000: 0x1042: Cmpxchg8b with lock/rep prefix
+unlifted	Secondary/09_XX_01_19.asm	lift 0x1000: 0x1042: Cmpxchg8b with lock/rep prefix
+unlifted	Secondary/09_XX_01_2.asm	lift 0x1000: 0x102e: Cmpxchg8b
+unlifted	Secondary/09_XX_01_5.asm	lift 0x1000: 0x1042: Cmpxchg8b
+unlifted	Secondary/09_XX_01_6.asm	lift 0x1000: 0x1042: Cmpxchg8b
+unlifted	Secondary/09_XX_01_7.asm	lift 0x1000: 0x1042: Cmpxchg8b
+unlifted	Secondary/09_XX_01_8.asm	lift 0x1000: 0x1042: Cmpxchg8b
+unlifted	Secondary/09_XX_01_9.asm	lift 0x1000: 0x1042: Cmpxchg8b
+unlifted	Secondary/09_XX_06.asm	lift 0x1000: 0x101e: Rdrand
+unlifted	Secondary/09_XX_07.asm	lift 0x1000: 0x101e: Rdseed
+unlifted	Secondary/15_F3_00.asm	lift 0x1000: 0x1000: Rdfsbase
+unlifted	Secondary/15_F3_01.asm	lift 0x1000: 0x1018: Wrgsbase
+unlifted	Secondary/15_F3_02.asm	lift 0x1000: 0x1000: Rdfsbase
+unlifted	Secondary/15_F3_02_2.asm	lift 0x1000: 0x1000: Rdfsbase
+unlifted	Secondary/15_F3_03.asm	lift 0x1000: 0x100a: Wrgsbase
+unlifted	Secondary/15_F3_03_2.asm	lift 0x1000: 0x1011: Wrgsbase
+unlifted	Secondary/Prefetch.asm	lift 0x1000: 0x1056: Prefetchnta with lock/rep prefix
+unlifted	SecondaryModRM/Reg_7_1.asm	lift 0x1000: 0x1000: Rdtscp
+unlifted	TwoByte/0F_02.asm	lift 0x1000: 0x1017: Syscall
+unlifted	TwoByte/0F_13.asm	lift 0x1000: 0x1044: Movlps
+unlifted	TwoByte/0F_13_2.asm	lift 0x1000: 0x1044: Movlps
+unlifted	TwoByte/0F_17.asm	lift 0x1000: 0x100a: Movhps
+unlifted	TwoByte/0F_19.asm	lift 0x1000: 0x104c: Reservednop
+unlifted	TwoByte/0F_51.asm	lift 0x1000: 0x10bc: Sqrtps
+unlifted	TwoByte/0F_52.asm	lift 0x1000: 0x1040: Rsqrtps
+unlifted	TwoByte/0F_53.asm	lift 0x1000: 0x1008: Rcpps
+unlifted	VEX/avx_vnni_int16.asm	lift 0x1000: 0x1070: Vpdpwssd
+unlifted	VEX/avx_vnni_int8.asm	lift 0x1000: 0x1070: Vpdpbssd
+unlifted	VEX/sha512.asm	lift 0x1000: 0x1020: Vsha512rnds2
+unlifted	VEX/vbcstnebf162ps.asm	lift 0x1000: 0x1050: Vbcstnebf162ps
+unlifted	VEX/vbcstnesh2ps.asm	lift 0x1000: 0x1050: Vbcstnesh2ps
+unlifted	VEX/vblendps.asm	lift 0x1060: 0x1068: Fstp
+unlifted	VEX/vblendvps.asm	lift 0x1080: 0x1088: Fstp
+unlifted	VEX/vcvtneebf162ps.asm	lift 0x1000: 0x1010: Vcvtneebf162ps
+unlifted	VEX/vcvtneeph2ps.asm	lift 0x1000: 0x1010: Vcvtneeph2ps
+unlifted	VEX/vcvtneobf162ps.asm	lift 0x1000: 0x1010: Vcvtneobf162ps
+unlifted	VEX/vcvtneoph2ps.asm	lift 0x1000: 0x1010: Vcvtneoph2ps
+unlifted	VEX/vcvtneps2bf16.asm	lift 0x1000: 0x1028: Vcvtneps2bf16
+unlifted	VEX/vcvtpd2dq.asm	lift 0x1100: 0x1102: Clc
+unlifted	VEX/vcvtpd2ps.asm	lift 0x1060: 0x1062: Clc
+unlifted	VEX/vcvtsd2ss.asm	lift 0x1080: 0x1082: Clc
+unlifted	VEX/vcvttpd2dq.asm	lift 0x1100: 0x1102: Clc
+unlifted	VEX/vdppd.asm	lift 0x1000: 0x102e: Vdppd
+unlifted	VEX/vextractf128.asm	lift 0x2000: 0x2008: Fstp
+unlifted	VEX/vextracti128.asm	lift 0x2000: 0x2008: Fstp
+unlifted	VEX/vgather_dpd_128bit_1xdisp.asm	lift 0x1000: 0x1077: Vgatherdpd
+unlifted	VEX/vgather_dpd_128bit_2xdisp.asm	lift 0x1000: 0x1077: Vgatherdpd
+unlifted	VEX/vgather_dpd_128bit_4xdisp.asm	lift 0x1000: 0x1077: Vgatherdpd
+unlifted	VEX/vgather_dpd_128bit_8xdisp.asm	lift 0x1000: 0x1077: Vgatherdpd
+unlifted	VEX/vgather_dpd_256bit_1xdisp.asm	lift 0x1000: 0x1077: Vgatherdpd
+unlifted	VEX/vgather_dpd_256bit_2xdisp.asm	lift 0x1000: 0x1077: Vgatherdpd
+unlifted	VEX/vgather_dpd_256bit_4xdisp.asm	lift 0x1000: 0x1077: Vgatherdpd
+unlifted	VEX/vgather_dpd_256bit_8xdisp.asm	lift 0x1000: 0x1077: Vgatherdpd
+unlifted	VEX/vgather_dps_128bit_1xdisp.asm	lift 0x1000: 0x1077: Vgatherdps
+unlifted	VEX/vgather_dps_128bit_2xdisp.asm	lift 0x1000: 0x1077: Vgatherdps
+unlifted	VEX/vgather_dps_128bit_4xdisp.asm	lift 0x1000: 0x1077: Vgatherdps
+unlifted	VEX/vgather_dps_128bit_8xdisp.asm	lift 0x1000: 0x1077: Vgatherdps
+unlifted	VEX/vgather_dps_256bit_1xdisp.asm	lift 0x1000: 0x1077: Vgatherdps
+unlifted	VEX/vgather_dps_256bit_2xdisp.asm	lift 0x1000: 0x1077: Vgatherdps
+unlifted	VEX/vgather_dps_256bit_4xdisp.asm	lift 0x1000: 0x1077: Vgatherdps
+unlifted	VEX/vgather_dps_256bit_8xdisp.asm	lift 0x1000: 0x1077: Vgatherdps
+unlifted	VEX/vgather_qpd_128bit_1xdisp.asm	lift 0x1000: 0x1077: Vgatherqpd
+unlifted	VEX/vgather_qpd_128bit_1xdisp_overflow.asm	lift 0x1000: 0x1079: Vgatherqpd
+unlifted	VEX/vgather_qpd_128bit_2xdisp.asm	lift 0x1000: 0x1077: Vgatherqpd
+unlifted	VEX/vgather_qpd_128bit_2xdisp_overflow.asm	lift 0x1000: 0x1085: Vgatherqpd
+unlifted	VEX/vgather_qpd_128bit_4xdisp.asm	lift 0x1000: 0x1077: Vgatherqpd
+unlifted	VEX/vgather_qpd_128bit_4xdisp_overflow.asm	lift 0x1000: 0x1089: Vgatherqpd
+unlifted	VEX/vgather_qpd_128bit_8xdisp.asm	lift 0x1000: 0x1077: Vgatherqpd
+unlifted	VEX/vgather_qpd_128bit_8xdisp_overflow.asm	lift 0x1000: 0x1089: Vgatherqpd
+unlifted	VEX/vgather_qpd_256bit_1xdisp.asm	lift 0x1000: 0x1077: Vgatherqpd
+unlifted	VEX/vgather_qpd_256bit_1xdisp_overflow.asm	lift 0x1000: 0x1079: Vgatherqpd
+unlifted	VEX/vgather_qpd_256bit_2xdisp.asm	lift 0x1000: 0x1077: Vgatherqpd
+unlifted	VEX/vgather_qpd_256bit_2xdisp_overflow.asm	lift 0x1000: 0x1085: Vgatherqpd
+unlifted	VEX/vgather_qpd_256bit_4xdisp.asm	lift 0x1000: 0x1077: Vgatherqpd
+unlifted	VEX/vgather_qpd_256bit_4xdisp_overflow.asm	lift 0x1000: 0x1089: Vgatherqpd
+unlifted	VEX/vgather_qpd_256bit_8xdisp.asm	lift 0x1000: 0x1077: Vgatherqpd
+unlifted	VEX/vgather_qpd_256bit_8xdisp_overflow.asm	lift 0x1000: 0x1089: Vgatherqpd
+unlifted	VEX/vgather_qps_128bit_1xdisp.asm	lift 0x1000: 0x1077: Vgatherqps
+unlifted	VEX/vgather_qps_128bit_1xdisp_overflow.asm	lift 0x1000: 0x1079: Vgatherqps
+unlifted	VEX/vgather_qps_128bit_2xdisp.asm	lift 0x1000: 0x1077: Vgatherqps
+unlifted	VEX/vgather_qps_128bit_2xdisp_overflow.asm	lift 0x1000: 0x1085: Vgatherqps
+unlifted	VEX/vgather_qps_128bit_4xdisp.asm	lift 0x1000: 0x1077: Vgatherqps
+unlifted	VEX/vgather_qps_128bit_4xdisp_overflow.asm	lift 0x1000: 0x1089: Vgatherqps
+unlifted	VEX/vgather_qps_128bit_8xdisp.asm	lift 0x1000: 0x1077: Vgatherqps
+unlifted	VEX/vgather_qps_128bit_8xdisp_overflow.asm	lift 0x1000: 0x1089: Vgatherqps
+unlifted	VEX/vgather_qps_256bit_1xdisp.asm	lift 0x1000: 0x1077: Vgatherqps
+unlifted	VEX/vgather_qps_256bit_1xdisp_overflow.asm	lift 0x1000: 0x1079: Vgatherqps
+unlifted	VEX/vgather_qps_256bit_2xdisp.asm	lift 0x1000: 0x1077: Vgatherqps
+unlifted	VEX/vgather_qps_256bit_2xdisp_overflow.asm	lift 0x1000: 0x1085: Vgatherqps
+unlifted	VEX/vgather_qps_256bit_4xdisp.asm	lift 0x1000: 0x1077: Vgatherqps
+unlifted	VEX/vgather_qps_256bit_4xdisp_overflow.asm	lift 0x1000: 0x1089: Vgatherqps
+unlifted	VEX/vgather_qps_256bit_8xdisp.asm	lift 0x1000: 0x1077: Vgatherqps
+unlifted	VEX/vgather_qps_256bit_8xdisp_overflow.asm	lift 0x1000: 0x1089: Vgatherqps
+unlifted	VEX/vmaskmovdqu.asm	lift 0x1000: 0x101e: Vmaskmovdqu
+unlifted	VEX/vmovq_vmovd_reg.asm	lift 0x1000: 0x1056: 32-bit address size
+unlifted	VEX/vmovsd_vectors.asm	lift 0x1020: 0x1028: Fstp
+unlifted	VEX/vmovss_vectors.asm	lift 0x1020: 0x1028: Fstp
+unlifted	VEX/vmpsadbw_128.asm	lift 0x1000: 0x102e: Vmpsadbw
+unlifted	VEX/vmpsadbw_256.asm	lift 0x1000: 0x103a: Vmpsadbw
+unlifted	VEX/vpblendd.asm	lift 0x1060: 0x1068: Fstp
+unlifted	VEX/vpblendw.asm	lift 0x1060: 0x1060: Fstp
+unlifted	VEX/vpcmpestri_equal_any.asm	lift 0x1000: 0x101a: Vpcmpestri
+unlifted	VEX/vpcmpestri_equal_each.asm	lift 0x1000: 0x101a: Vpcmpestri
+unlifted	VEX/vpcmpestri_equal_ordered.asm	lift 0x1000: 0x101a: Vpcmpestri
+unlifted	VEX/vpcmpestri_ranges.asm	lift 0x1000: 0x101a: Vpcmpestri
+unlifted	VEX/vpcmpestrm_equal_any.asm	lift 0x1000: 0x101a: Vpcmpestrm
+unlifted	VEX/vpcmpestrm_equal_each.asm	lift 0x1000: 0x101a: Vpcmpestrm
+unlifted	VEX/vpcmpestrm_equal_ordered.asm	lift 0x1000: 0x101a: Vpcmpestrm
+unlifted	VEX/vpcmpestrm_ranges.asm	lift 0x1000: 0x101a: Vpcmpestrm
+unlifted	VEX/vpcmpistri_equal_any.asm	lift 0x1000: 0x1010: Vpcmpistri
+unlifted	VEX/vpcmpistri_equal_each.asm	lift 0x1000: 0x1010: Vpcmpistri
+unlifted	VEX/vpcmpistri_equal_ordered.asm	lift 0x1000: 0x1010: Vpcmpistri
+unlifted	VEX/vpcmpistri_ranges.asm	lift 0x1000: 0x1010: Vpcmpistri
+unlifted	VEX/vpcmpistrm_equal_any.asm	lift 0x1000: 0x1010: Vpcmpistrm
+unlifted	VEX/vpcmpistrm_equal_each.asm	lift 0x1000: 0x1010: Vpcmpistrm
+unlifted	VEX/vpcmpistrm_equal_ordered.asm	lift 0x1000: 0x1010: Vpcmpistrm
+unlifted	VEX/vpcmpistrm_ranges.asm	lift 0x1000: 0x1010: Vpcmpistrm
+unlifted	VEX/vpdpbusd.asm	lift 0x1000: 0x1037: Vpdpbusd
+unlifted	VEX/vpdpbusds.asm	lift 0x1000: 0x1037: Vpdpbusds
+unlifted	VEX/vpdpwssd.asm	lift 0x1000: 0x1037: Vpdpwssd
+unlifted	VEX/vpdpwssds.asm	lift 0x1000: 0x1037: Vpdpwssds
+unlifted	VEX/vpermilps_imm.asm	lift 0x1040: 0x1048: Fstp
+unlifted	VEX/vpgather_dd_128bit_1xdisp.asm	lift 0x1000: 0x1077: Vpgatherdd
+unlifted	VEX/vpgather_dd_128bit_2xdisp.asm	lift 0x1000: 0x1077: Vpgatherdd
+unlifted	VEX/vpgather_dd_128bit_4xdisp.asm	lift 0x1000: 0x1077: Vpgatherdd
+unlifted	VEX/vpgather_dd_128bit_8xdisp.asm	lift 0x1000: 0x1077: Vpgatherdd
+unlifted	VEX/vpgather_dd_256bit_1xdisp.asm	lift 0x1000: 0x1077: Vpgatherdd
+unlifted	VEX/vpgather_dd_256bit_2xdisp.asm	lift 0x1000: 0x1077: Vpgatherdd
+unlifted	VEX/vpgather_dd_256bit_4xdisp.asm	lift 0x1000: 0x1077: Vpgatherdd
+unlifted	VEX/vpgather_dd_256bit_8xdisp.asm	lift 0x1000: 0x1077: Vpgatherdd
+unlifted	VEX/vpgather_dq_128bit_1xdisp.asm	lift 0x1000: 0x1077: Vpgatherdq
+unlifted	VEX/vpgather_dq_128bit_2xdisp.asm	lift 0x1000: 0x1077: Vpgatherdq
+unlifted	VEX/vpgather_dq_128bit_4xdisp.asm	lift 0x1000: 0x1077: Vpgatherdq
+unlifted	VEX/vpgather_dq_128bit_8xdisp.asm	lift 0x1000: 0x1077: Vpgatherdq
+unlifted	VEX/vpgather_dq_256bit_1xdisp.asm	lift 0x1000: 0x1077: Vpgatherdq
+unlifted	VEX/vpgather_dq_256bit_2xdisp.asm	lift 0x1000: 0x1077: Vpgatherdq
+unlifted	VEX/vpgather_dq_256bit_4xdisp.asm	lift 0x1000: 0x1077: Vpgatherdq
+unlifted	VEX/vpgather_dq_256bit_8xdisp.asm	lift 0x1000: 0x1077: Vpgatherdq
+unlifted	VEX/vpgather_qd_128bit_1xdisp.asm	lift 0x1000: 0x1077: Vpgatherqd
+unlifted	VEX/vpgather_qd_128bit_1xdisp_overflow.asm	lift 0x1000: 0x1079: Vpgatherqd
+unlifted	VEX/vpgather_qd_128bit_2xdisp.asm	lift 0x1000: 0x1077: Vpgatherqd
+unlifted	VEX/vpgather_qd_128bit_2xdisp_overflow.asm	lift 0x1000: 0x1085: Vpgatherqd
+unlifted	VEX/vpgather_qd_128bit_4xdisp.asm	lift 0x1000: 0x1077: Vpgatherqd
+unlifted	VEX/vpgather_qd_128bit_4xdisp_overflow.asm	lift 0x1000: 0x1089: Vpgatherqd
+unlifted	VEX/vpgather_qd_128bit_8xdisp.asm	lift 0x1000: 0x1077: Vpgatherqd
+unlifted	VEX/vpgather_qd_128bit_8xdisp_overflow.asm	lift 0x1000: 0x1089: Vpgatherqd
+unlifted	VEX/vpgather_qd_256bit_1xdisp.asm	lift 0x1000: 0x1077: Vpgatherqd
+unlifted	VEX/vpgather_qd_256bit_1xdisp_overflow.asm	lift 0x1000: 0x1079: Vpgatherqd
+unlifted	VEX/vpgather_qd_256bit_2xdisp.asm	lift 0x1000: 0x1077: Vpgatherqd
+unlifted	VEX/vpgather_qd_256bit_2xdisp_overflow.asm	lift 0x1000: 0x1085: Vpgatherqd
+unlifted	VEX/vpgather_qd_256bit_4xdisp.asm	lift 0x1000: 0x1077: Vpgatherqd
+unlifted	VEX/vpgather_qd_256bit_4xdisp_overflow.asm	lift 0x1000: 0x1089: Vpgatherqd
+unlifted	VEX/vpgather_qd_256bit_8xdisp.asm	lift 0x1000: 0x1077: Vpgatherqd
+unlifted	VEX/vpgather_qd_256bit_8xdisp_overflow.asm	lift 0x1000: 0x10e1: Vpgatherqd
+unlifted	VEX/vpgather_qq_128bit_1xdisp.asm	lift 0x1000: 0x1077: Vpgatherqq
+unlifted	VEX/vpgather_qq_128bit_1xdisp_overflow.asm	lift 0x1000: 0x1079: Vpgatherqq
+unlifted	VEX/vpgather_qq_128bit_2xdisp.asm	lift 0x1000: 0x1077: Vpgatherqq
+unlifted	VEX/vpgather_qq_128bit_2xdisp_overflow.asm	lift 0x1000: 0x1085: Vpgatherqq
+unlifted	VEX/vpgather_qq_128bit_4xdisp.asm	lift 0x1000: 0x1077: Vpgatherqq
+unlifted	VEX/vpgather_qq_128bit_4xdisp_overflow.asm	lift 0x1000: 0x1089: Vpgatherqq
+unlifted	VEX/vpgather_qq_128bit_8xdisp.asm	lift 0x1000: 0x1077: Vpgatherqq
+unlifted	VEX/vpgather_qq_128bit_8xdisp_overflow.asm	lift 0x1000: 0x1089: Vpgatherqq
+unlifted	VEX/vpgather_qq_256bit_1xdisp.asm	lift 0x1000: 0x1077: Vpgatherqq
+unlifted	VEX/vpgather_qq_256bit_1xdisp_overflow.asm	lift 0x1000: 0x1079: Vpgatherqq
+unlifted	VEX/vpgather_qq_256bit_2xdisp.asm	lift 0x1000: 0x1077: Vpgatherqq
+unlifted	VEX/vpgather_qq_256bit_2xdisp_overflow.asm	lift 0x1000: 0x1085: Vpgatherqq
+unlifted	VEX/vpgather_qq_256bit_4xdisp.asm	lift 0x1000: 0x1077: Vpgatherqq
+unlifted	VEX/vpgather_qq_256bit_4xdisp_overflow.asm	lift 0x1000: 0x1089: Vpgatherqq
+unlifted	VEX/vpgather_qq_256bit_8xdisp.asm	lift 0x1000: 0x1077: Vpgatherqq
+unlifted	VEX/vpgather_qq_256bit_8xdisp_overflow.asm	lift 0x1000: 0x1089: Vpgatherqq
+unlifted	VEX/vpmadd52huq.asm	lift 0x1000: 0x1028: Vpmadd52huq
+unlifted	VEX/vpmadd52luq.asm	lift 0x1000: 0x1028: Vpmadd52luq
+unlifted	VEX/vpshufd.asm	lift 0x1040: 0x1050: Fstp
+unlifted	VEX/vpshufhw.asm	lift 0x1040: 0x1050: Fstp
+unlifted	VEX/vpshuflw.asm	lift 0x1040: 0x1050: Fstp
+unlifted	VEX/vpsrldq.asm	lift 0x1060: 0x1060: Rcr
+unlifted	modrm_oob/Primary.asm	lift 0x1000: 0x1119: lock Adc
+unlifted	modrm_oob/PrimaryGroup.asm	lift 0x1000: 0x10e7: lock Adc
+unlifted	modrm_oob/SecondaryGroup.asm	lift 0x1000: 0x1019: Smsw
+unlifted	modrm_oob/SecondaryREP.asm	lift 0x1000: 0x102f: Movsldup
+unlifted	modrm_oob/SecondaryREPNE.asm	lift 0x1000: 0x102f: Movddup
+unlifted	modrm_oob/VEX.asm	lift 0x1000: 0x2b64: Vdppd
+unlifted	movups.asm	lift 0x1000: 0x103c: Movhps
