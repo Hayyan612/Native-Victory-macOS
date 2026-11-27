@@ -61,11 +61,15 @@ fn lock_cases(v: &mut Vec<Case>) {
         done(a)
     });
     // Rosetta 2 computes the other flags as dest - accumulator; the lifter uses accumulator - dest (QEMU's model), so only ZF is compared.
+    // Rosetta 2 writes the accumulator (zero-extending RAX) even when a 32-bit cmpxchg succeeds; x86 writes it only
+    // on a failed compare (SDM/APM, and FEX's FEX_bugs/cmpxchg test on hardware). So only the operand-size accumulator
+    // is compared here (`mov ra, ra` zero-extends the 32-bit one on both sides); kat.rs checks the top of RAX.
     all_sizes!(v, "lock-rmw", "lock_cmpxchg_hit", |a, ra, rc, rd, mp| {
         a.mov(qword_ptr(r8 + 16), rcx)?;
         a.mov(rax, rcx)?;
         a.lock().cmpxchg(mp(r8 + 16), rd)?;
         fl(a, "z")?;
+        a.mov(ra, ra)?;
         a.mov(qword_ptr(r8 + 24), rax)?;
         a.mov(rax, qword_ptr(r8 + 16))?;
         done(a)
@@ -75,6 +79,7 @@ fn lock_cases(v: &mut Vec<Case>) {
         a.mov(rax, rdx)?;
         a.lock().cmpxchg(mp(r8 + 16), rd)?;
         fl(a, "z")?;
+        a.mov(ra, ra)?;
         a.mov(qword_ptr(r8 + 24), rax)?;
         a.mov(rax, qword_ptr(r8 + 16))?;
         done(a)
@@ -84,6 +89,8 @@ fn lock_cases(v: &mut Vec<Case>) {
         a.mov(r9, rcx)?;
         a.cmpxchg(rc, rd)?;
         fl(a, "z")?;
+        a.mov(ra, ra)?;
+        a.mov(rc, rc)?; // Rosetta 2 also writes (zero-extends) the destination of a failed 32-bit compare; x86 does not
         a.mov(qword_ptr(r8 + 24), rcx)?;
         done(a)
     });

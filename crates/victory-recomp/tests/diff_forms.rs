@@ -36,6 +36,7 @@ const WAIVERS: &[(&str, &str)] = &[
     ("VEX_Vpsllvq", "Rosetta truncates the per-lane count to 32 bits"),
     ("VEX_Vpsrlvq", "Rosetta truncates the per-lane count to 32 bits"),
     ("VEX_Vcvtps2ph", "Rosetta reads the reserved bits of the immediate"),
+    ("Cmpxchg_rm32_r32", "Rosetta writes EAX (zero-extending RAX) when the compare succeeds; x86 writes it only on a miss (kat.rs checks that)"),
 ];
 
 /// Forms Rosetta 2 cannot run at all.
@@ -479,8 +480,10 @@ fn run_batch(label: &str, forms: &[Form]) -> (Vec<Mismatch>, Vec<String>) {
                     let (hx, ha) = ((xw[k] >> sh) & mask, (aw[k] >> sh) & mask);
                     let sign = 1u64 << (w - 1);
                     if nan(hx) && nan(ha) && (hx & sign) == (ha & sign) {
-                        xw[k] = (xw[k] & !(mask << sh)) | ((hx & sign) << 0 | 0x7fc0_0000u64 >> (32 - w).min(31) & mask) << sh;
-                        aw[k] = (aw[k] & !(mask << sh)) | ((ha & sign) << 0 | 0x7fc0_0000u64 >> (32 - w).min(31) & mask) << sh;
+                        // Both become the quiet NaN of their width (`32 - w` underflowed for doubles).
+                        let quiet = if w == 32 { 0x7fc0_0000u64 } else { 0x7ff8_0000_0000_0000 };
+                        xw[k] = (xw[k] & !(mask << sh)) | ((hx & sign) | quiet) << sh;
+                        aw[k] = (aw[k] & !(mask << sh)) | ((ha & sign) | quiet) << sh;
                     }
                 }
             }
@@ -543,6 +546,7 @@ fn every_supported_instruction_form_matches_x86() {
             tables: Default::default(),
             extra: vec![],
             landing_pads: vec![],
+            entries: vec![],
         };
         let starts: std::collections::HashSet<u64> = [BASE + b as u64].into();
         let is_func = |va: u64| starts.contains(&va);

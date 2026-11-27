@@ -385,3 +385,150 @@ fn adcx_adox_known_answers() {
         }
     }
 }
+
+/// A 32-bit `cmpxchg` writes the accumulator only when the compare fails: one that succeeds leaves the top of RAX
+/// (SDM/APM; FEX's `FEX_bugs/cmpxchg` on hardware). Rosetta 2 zero-extends RAX either way, so `diff_bits.rs`
+/// cannot check this. A failed compare does not write a register destination either (FEX's `TwoByte/0F_B0_11`).
+/// Memory and register forms, hit and miss.
+#[test]
+fn cmpxchg32_writes_eax_only_when_the_compare_fails() {
+    const TOP: u64 = 0x4142_4344_0000_0000;
+    let mut v = vec![];
+    for (n, hit) in [("hit", true), ("miss", false)] {
+        v.push(case("cmpxchg32", format!("mem_{n}"), Kind::Int, move |a, _| {
+            a.mov(dword_ptr(r8 + 64), 0x1234_5678)?;
+            a.mov(rax, TOP | if hit { 0x1234_5678 } else { 0x9abc })?;
+            a.mov(ecx, 0x5555_5555)?;
+            a.lock().cmpxchg(dword_ptr(r8 + 64), ecx)?;
+            a.mov(qword_ptr(r8 + 16), rax)?;
+            a.mov(eax, dword_ptr(r8 + 64))?;
+            done(a)
+        }));
+        v.push(case("cmpxchg32", format!("reg_{n}"), Kind::Int, move |a, _| {
+            a.mov(rdx, TOP | 0x1234_5678)?;
+            a.mov(rax, TOP | if hit { 0x1234_5678 } else { 0x9abc })?;
+            a.mov(ecx, 0x5555_5555)?;
+            a.cmpxchg(edx, ecx)?;
+            a.mov(qword_ptr(r8 + 16), rax)?;
+            a.mov(rax, rdx)?;
+            done(a)
+        }));
+    }
+    for l in run_arm_only("kat_cmpxchg32", v) {
+        // w[1]: the destination after (done stores rax at +8), w[2]: RAX after the cmpxchg.
+        // A register destination keeps its top on a miss (not written); the memory one is a dword.
+        let (dest, acc) = (l.w[1], l.w[2]);
+        let reg = l.name.starts_with("reg");
+        if l.name.ends_with("hit") {
+            assert_eq!(acc, TOP | 0x1234_5678, "{}: a compare that succeeds keeps RAX", l.name);
+            assert_eq!(dest, 0x5555_5555, "{}: the source is stored (zero-extended)", l.name);
+        } else {
+            assert_eq!(acc, 0x1234_5678, "{}: a failed compare loads EAX, zero-extended", l.name);
+            let kept = if reg { TOP | 0x1234_5678 } else { 0x1234_5678 };
+            assert_eq!(dest, kept, "{}: the destination is not written", l.name);
+        }
+    }
+}
+
+/// SSE4a `insertq`/`extrq` clear the high qword of the destination (AMD: undefined; hardware, per FEX's SSE4a tests
+/// on AMD hosts: zero). The other SSE4a test checks only the low qword. Immediate and register forms.
+#[test]
+fn sse4a_insertq_extrq_clear_the_high_qword() {
+    const HIGH: u64 = 0x2b57_7431_3a97_4886;
+    let mut v = vec![];
+    for form in ["insq_imm", "insq_reg", "extq_imm", "extq_reg"] {
+        v.push(case("sse4a", form, Kind::Int, move |a, _| {
+            a.mov(rax, 0x4142_4344_4546_4748u64)?;
+            a.movq(xmm0, rax)?;
+            a.mov(rax, HIGH)?;
+            a.pinsrq(xmm0, rax, 1)?;
+            a.mov(rax, 0x1111_2222_3333_4444u64)?;
+            a.movq(xmm1, rax)?;
+            match form {
+                "insq_imm" => a.insertq_4(xmm0, xmm1, 16, 8)?,
+                "insq_reg" => {
+                    a.mov(rax, 16u64 | 8 << 8)?;
+                    a.pinsrq(xmm1, rax, 1)?;
+                    a.insertq(xmm0, xmm1)?
+                }
+                "extq_imm" => a.extrq_3(xmm0, 16, 8)?,
+                _ => {
+                    a.mov(rax, 16u64 | 8 << 8)?;
+                    a.movq(xmm1, rax)?;
+                    a.extrq(xmm0, xmm1)?
+                }
+            }
+            a.movdqu(xmmword_ptr(r8 + 64), xmm0)?;
+            a.ret()
+        }));
+    }
+    for l in run_arm_only("kat_sse4a_high", v) {
+        assert_eq!(l.w[9], 0, "{}: the high qword is cleared", l.name);
+    }
+}
+
+/// MXCSR: `ldmxcsr` sets the rounding control and FTZ/DAZ for what follows (`cvtss2si`, `vroundss` with immediate
+/// bit 2, a product that would be a denormal), `stmxcsr` reads the value back. The inputs come from the run-time
+/// argument (k = a & 0xff, then k + 0.5 and -(k + 0.5)): clang folds constants with the default rounding mode
+/// (no -frounding-math), so constant inputs would not show it. Rosetta 2 has MXCSR, but `diff_forms` skips these
+/// as they change state for the rest of a run; each case here restores 0x1f80.
+#[test]
+fn ldmxcsr_sets_the_rounding_mode_and_flush_to_zero() {
+    const CASES: [(&str, u32); 5] =
+        [("nearest", 0x1f80), ("down", 0x3f80), ("up", 0x5f80), ("zero", 0x7f80), ("ftz_daz", 0x9fc0)];
+    let mut v = vec![];
+    for &(name, mxcsr) in &CASES {
+        v.push(case("mxcsr", name, Kind::Int, move |a, _| {
+            a.mov(dword_ptr(r8 + 128), mxcsr)?;
+            a.vldmxcsr(dword_ptr(r8 + 128))?;
+            a.movzx(ecx, cl)?; // k = a & 0xff, at run time
+            a.vcvtsi2ss(xmm0, xmm0, ecx)?;
+            a.mov(eax, 0x3f00_0000u32)?; // 0.5
+            a.vmovd(xmm5, eax)?;
+            a.vaddss(xmm0, xmm0, xmm5)?; // k + 0.5, exact
+            a.vcvtss2si(rax, xmm0)?;
+            a.mov(qword_ptr(r8 + 16), rax)?;
+            a.vxorps(xmm2, xmm2, xmm2)?;
+            a.vsubss(xmm2, xmm2, xmm0)?; // -(k + 0.5)
+            a.vcvtss2si(rax, xmm2)?;
+            a.mov(qword_ptr(r8 + 24), rax)?;
+            a.vroundss(xmm1, xmm1, xmm0, 4)?;
+            a.vmovd(eax, xmm1)?;
+            a.mov(qword_ptr(r8 + 32), rax)?;
+            a.add(ecx, 1)?;
+            a.vcvtsi2ss(xmm3, xmm3, ecx)?; // k + 1, 1..256
+            a.mov(eax, 0x0080_0000u32)?; // 2^-126, the smallest normal
+            a.vmovd(xmm4, eax)?;
+            a.mov(eax, 0x3b80_0000u32)?; // 2^-8
+            a.vmovd(xmm6, eax)?;
+            a.vmulss(xmm3, xmm3, xmm4)?; // (k + 1) * 2^-126: still normal
+            a.vmulss(xmm3, xmm3, xmm6)?; // (k + 1) * 2^-134: a denormal at run time, 0 with FTZ
+            a.vmovd(eax, xmm3)?;
+            a.mov(qword_ptr(r8 + 40), rax)?;
+            a.vstmxcsr(dword_ptr(r8 + 48))?;
+            a.mov(dword_ptr(r8 + 128), 0x1f80)?;
+            a.vldmxcsr(dword_ptr(r8 + 128))?;
+            a.xor(eax, eax)?;
+            a.ret()
+        }));
+    }
+    for l in run_arm_only("kat_mxcsr", v) {
+        let &(name, mxcsr) = CASES.iter().find(|c| c.0 == l.name).unwrap();
+        let k = (l.a & 0xff) as i64;
+        let even_up = k + (k & 1); // k + 0.5 to nearest even
+        let (pos, neg, round) = match name {
+            "down" => (k, -k - 1, k),
+            "up" => (k + 1, -k, k + 1),
+            "zero" => (k, -k, k),
+            _ => (even_up, -even_up, even_up),
+        };
+        // (k + 1) * 2^-134 in units of 2^-149; a denormal (flushed with FTZ) unless k + 1 = 256, which is 2^-126.
+        let exact = ((k + 1) as u32) << 15;
+        let product = if name == "ftz_daz" && k + 1 < 256 { 0 } else { exact };
+        assert_eq!(l.w[2] as i64, pos, "{name} k={k}: cvtss2si k + 0.5");
+        assert_eq!(l.w[3] as i64, neg, "{name} k={k}: cvtss2si -(k + 0.5)");
+        assert_eq!(f32::from_bits(l.w[4] as u32), round as f32, "{name} k={k}: vroundss with immediate bit 2");
+        assert_eq!(l.w[5] as u32, product, "{name} k={k}: a denormal product");
+        assert_eq!(l.w[6] as u32, mxcsr, "{name}: stmxcsr reads back what ldmxcsr wrote");
+    }
+}

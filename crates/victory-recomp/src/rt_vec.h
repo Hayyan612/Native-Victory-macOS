@@ -58,8 +58,31 @@ static inline X128 h_vrsqrtps(X128 a) { X128 r; LP(4) r.d[k] = rsqrt_bits(a.d[k]
 static inline X128 h_vrcpss(X128 a, X128 b) { a.d[0] = rcp_bits(b.d[0]); return a; }
 static inline X128 h_vrsqrtss(X128 a, X128 b) { a.d[0] = rsqrt_bits(b.d[0]); return a; }
 
+/* Rounding with the current mode (MXCSR.RC, which rt_ldmxcsr puts in FPCR): frintx, as an asm the compiler cannot
+ * fold or rewrite. __builtin_rint is the same instruction, but without -frounding-math clang assumes round to
+ * nearest around it (it folds constants and turns rint(-x) into -rint(x)). Plain arithmetic still runs in the
+ * FPCR mode, but clang may reorder it as if the mode were nearest: a title that sets a directed rounding mode
+ * needs -frounding-math for that to be exact. */
+static inline double rint_mode(double x) {
+#ifdef __aarch64__
+  __asm__("frintx %d0, %d1" : "=w"(x) : "w"(x));
+  return x;
+#else
+  return __builtin_rint(x);
+#endif
+}
+static inline float rintf_mode(float x) {
+#ifdef __aarch64__
+  __asm__("frintx %s0, %s1" : "=w"(x) : "w"(x));
+  return x;
+#else
+  return __builtin_rintf(x);
+#endif
+}
+/* Immediate bit 2: round with MXCSR.RC. */
 static inline double rnd_d(double x, int m) {
-  switch ((m & 4) ? 0 : (m & 3)) {
+  if (m & 4) return rint_mode(x);
+  switch (m & 3) {
   case 0: return __builtin_roundeven(x);
   case 1: return __builtin_floor(x);
   case 2: return __builtin_ceil(x);
@@ -67,7 +90,8 @@ static inline double rnd_d(double x, int m) {
   }
 }
 static inline float rnd_f(float x, int m) {
-  switch ((m & 4) ? 0 : (m & 3)) {
+  if (m & 4) return rintf_mode(x);
+  switch (m & 3) {
   case 0: return __builtin_roundevenf(x);
   case 1: return __builtin_floorf(x);
   case 2: return __builtin_ceilf(x);
@@ -246,8 +270,9 @@ static inline u32 mskpd(X128 a) { return (u32)(a.q[0] >> 63) | (u32)(a.q[1] >> 6
 static inline u32 mskb(X128 a) { u32 m = 0; LP(16) m |= (u32)(a.b[k] >> 7) << k; return m; }
 
 /* Conversions. */
-static inline s32 cvt32(double v) { v = __builtin_roundeven(v); return (v != v || v >= 2147483648.0 || v < -2147483648.0) ? INT32_MIN : (s32)v; }
-static inline s64 cvt64(double v) { v = __builtin_roundeven(v); return (v != v || v >= 9223372036854775808.0 || v < -9223372036854775808.0) ? INT64_MIN : (s64)v; }
+/* cvt (not cvtt) rounds with MXCSR.RC. */
+static inline s32 cvt32(double v) { v = rint_mode(v); return (v != v || v >= 2147483648.0 || v < -2147483648.0) ? INT32_MIN : (s32)v; }
+static inline s64 cvt64(double v) { v = rint_mode(v); return (v != v || v >= 9223372036854775808.0 || v < -9223372036854775808.0) ? INT64_MIN : (s64)v; }
 static inline X128 h_vcvtdq2ps(X128 a) { X128 r; LP(4) r.f[k] = (float)a.sd[k]; return r; }
 static inline X128 h_vcvttps2dq(X128 a) { X128 r; LP(4) r.sd[k] = cvtt32((double)a.f[k]); return r; }
 static inline X128 h_vcvtps2dq(X128 a) { X128 r; LP(4) r.sd[k] = cvt32((double)a.f[k]); return r; }
@@ -271,7 +296,16 @@ static inline u16 f2h(float f, int mode) {
   return h;
 }
 /* Narrowing to half: four floats to the low four halves (upper zero). */
-static inline X128 h_vcvtps2ph(X128 a, int imm) { X128 r = xz(); int mode = (imm & 4) ? 0 : (imm & 3); LP(4) r.w[k] = f2h(a.f[k], mode); return r; }
+/* The current rounding mode in f2h's coding, from FPCR.RMode (set from MXCSR.RC by rt_ldmxcsr). */
+static inline int rt_round_mode(void) {
+#ifdef __aarch64__
+  static const int from_rmode[4] = { 0, 2, 1, 3 };
+  return from_rmode[(__builtin_arm_rsr64("fpcr") >> 22) & 3];
+#else
+  return 0;
+#endif
+}
+static inline X128 h_vcvtps2ph(X128 a, int imm) { X128 r = xz(); int mode = (imm & 4) ? rt_round_mode() : (imm & 3); LP(4) r.w[k] = f2h(a.f[k], mode); return r; }
 
 static inline X128 h_bcb(X128 s) { X128 r; LP(16) r.b[k] = s.b[0]; return r; }
 static inline X128 h_bcw(X128 s) { X128 r; LP(8) r.w[k] = s.w[0]; return r; }
@@ -368,12 +402,15 @@ CRY static inline X128 h_vpclmulqdq(X128 a, X128 b, int m) {
 #endif
 /* Smallest of the eight words: value in word 0, its (first) index in word 1, the rest zero. */
 static inline X128 h_vphminposuw(X128 a) { X128 r = xz(); int best = 0; LP(8) if (a.w[k] < a.w[best]) best = k; r.w[0] = a.w[best]; r.w[1] = (u16)best; return r; }
-/* SSE4a: bit-field insert/extract on the low qword; length 0 means 64, the high qword is left alone. */
+/* SSE4a: bit-field insert/extract on the low qword; length 0 means 64. The high qword of the result is zero: AMD
+ * documents it as undefined, and hardware (FEX's SSE4a tests, run on AMD hosts) clears it. */
 static inline u64 fld_mask(unsigned len) { return len == 0 || len >= 64 ? ~0ull : (1ull << len) - 1; }
 static inline X128 h_insertq(X128 d, X128 s, unsigned len, unsigned idx) {
-  len &= 63; idx &= 63; u64 m = fld_mask(len) << idx; d.q[0] = (d.q[0] & ~m) | ((s.q[0] << idx) & m); return d;
+  len &= 63; idx &= 63; u64 m = fld_mask(len) << idx; d.q[0] = (d.q[0] & ~m) | ((s.q[0] << idx) & m); d.q[1] = 0; return d;
 }
-static inline X128 h_extrq(X128 d, unsigned len, unsigned idx) { len &= 63; idx &= 63; d.q[0] = (d.q[0] >> idx) & fld_mask(len); return d; }
+static inline X128 h_extrq(X128 d, unsigned len, unsigned idx) {
+  len &= 63; idx &= 63; d.q[0] = (d.q[0] >> idx) & fld_mask(len); d.q[1] = 0; return d;
+}
 
 /* -DRT_TSO_ALL: thread-local accesses are ordered too. Defined last so the ordered helpers above still use the plain ones. */
 #ifdef RT_TSO_ALL

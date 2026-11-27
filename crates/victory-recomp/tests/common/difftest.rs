@@ -364,6 +364,7 @@ pub fn prepare(
             tables: t.clone(),
             extra: vec![],
             landing_pads: vec![],
+            entries: vec![],
         })
         .collect();
     let unit = lift_unit(

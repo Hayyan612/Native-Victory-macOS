@@ -1256,6 +1256,12 @@ fn lift_core(ctx: &Ctx, f: &FuncIn, all: bool) -> (String, Vec<String>) {
     };
     let mut errs = vec![];
     let mut prologue = String::from(if y { "FUNC_PROLOGUE_Y()" } else { "FUNC_PROLOGUE()" });
+    // A function that sets MXCSR (ldmxcsr: rounding mode, flush to zero) is compiled with FP environment access:
+    // without it clang moves floating-point work across the rt_ldmxcsr call (and folds it in the old mode). Only
+    // such functions, so the others keep every FP optimisation.
+    if f.ins.iter().any(|i| matches!(i.mnemonic(), iced_x86::Mnemonic::Ldmxcsr | iced_x86::Mnemonic::Vldmxcsr)) {
+        prologue.insert_str(0, "\n#pragma STDC FENV_ACCESS ON\n");
+    }
     // A dispatch through a table of addresses (`jmp [base + 8*idx]`) passes the address to the `JT` switch in `jt`.
     if f.ins.iter().any(|i| {
         i.code() == iced_x86::Code::Jmp_rm64

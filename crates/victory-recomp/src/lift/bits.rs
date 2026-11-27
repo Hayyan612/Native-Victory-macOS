@@ -85,10 +85,12 @@ impl L<'_> {
                     8 => "(u8)r0".to_string(),
                     _ => format!("(u{bits})r0"),
                 };
+                // The accumulator is written only when the compare fails: a 32-bit cmpxchg that succeeds leaves the top
+                // of RAX as it was (it would be zero-extended by a write).
                 let setax = match bits {
-                    8 => "r0 = (r0 & ~0xffull) | old;".to_string(),
-                    16 => "r0 = (r0 & ~0xffffull) | old;".to_string(),
-                    _ => "r0 = old;".to_string(),
+                    8 => "if (!ok) r0 = (r0 & ~0xffull) | old;".to_string(),
+                    16 => "if (!ok) r0 = (r0 & ~0xffffull) | old;".to_string(),
+                    _ => "if (!ok) r0 = old;".to_string(),
                 };
                 self.emit(&format!(
                     "{{ {p} {t} exp = {ax}; {t} want = ({t})({src}); int ok = __atomic_compare_exchange_n(p, &exp, want, 0, {SC}, {SC}); u64 old = exp; u64 a = {ax}; u64 r = (a - old) & {mk}; {setax} F.k = FK_SUB; F.sz = {bits}; F.a = a; F.b = old; F.r = r; F.c = 0; }}"
@@ -245,13 +247,14 @@ impl L<'_> {
             M::Xchg if i.op0_kind() == OpKind::Memory || i.op1_kind() == OpKind::Memory => return self.atomic(i),
             M::Xadd | M::Cmpxchg if i.op0_kind() == OpKind::Memory => return self.atomic(i),
             M::Cmpxchg if i.op0_kind() == OpKind::Register => {
+                // As for memory: the accumulator is written only when the compare fails. A register destination is
+                // not written then either (a 32-bit write would zero-extend it; FEX's TwoByte/0F_B0_11 on hardware).
                 let (_, bits) = Self::ity(i)?;
                 let (d, s) = (self.rd(i, 0, bits)?, self.rd(i, 1, bits)?);
                 let (wd, wa) = (self.wr(i, 0, &s)?, self.wr_ax(bits)?);
-                let wd2 = self.wr(i, 0, "d")?;
                 let mk = mask(bits);
                 self.emit(&format!(
-                    "{{ u64 a = r0 & {mk}; u64 d = {d}; u64 r = (a - d) & {mk}; u64 old = d; {wa} if (a == d) {{ {wd} }} else {{ {wd2} }} F.k = FK_SUB; F.sz = {bits}; F.a = a; F.b = d; F.r = r; F.c = 0; }}"
+                    "{{ u64 a = r0 & {mk}; u64 d = {d}; u64 r = (a - d) & {mk}; u64 old = d; if (a == d) {{ {wd} }} else {{ {wa} }} F.k = FK_SUB; F.sz = {bits}; F.a = a; F.b = d; F.r = r; F.c = 0; }}"
                 ));
             }
             M::Xadd => {
@@ -328,9 +331,12 @@ impl L<'_> {
             M::Rdtsc => self.emit("{ u64 v = rt_rdtsc(); r0 = (u32)v; r2 = v >> 32; }"),
             M::Vstmxcsr | M::Stmxcsr => {
                 let a = self.addr(i)?;
-                self.emit(&format!("st32({a}, 0x1f80);"));
+                self.emit(&format!("st32({a}, rt_stmxcsr());"));
             }
-            M::Vldmxcsr | M::Ldmxcsr => {}
+            M::Vldmxcsr | M::Ldmxcsr => {
+                let a = self.addr(i)?;
+                self.emit(&format!("rt_ldmxcsr(ld32({a}));"));
+            }
             M::Div | M::Idiv if Self::bits0(i)? <= 16 => {
                 let bits = Self::bits0(i)?;
                 let ip = i.ip();

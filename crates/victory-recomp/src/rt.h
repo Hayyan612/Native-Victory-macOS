@@ -257,6 +257,10 @@ static inline u64 pext64(u64 src, u64 m) { u64 r = 0; for (u64 b = 1; m; b <<= 1
 /* Host services for instructions the lifted code cannot do itself. */
 void rt_cpuid(u32 leaf, u32 sub, u32 *a, u32 *b, u32 *c, u32 *d);
 u64 rt_xgetbv(u32 index);
+/* MXCSR per thread (ldmxcsr/stmxcsr). The rounding control and FTZ/DAZ go to FPCR, which arm64 keeps per thread
+ * too, so the conversions and rounds that use "the current mode" follow it (rt_vec.h: rint). */
+void rt_ldmxcsr(u32 v);
+u32 rt_stmxcsr(void);
 u64 rt_rdtsc(void);
 
 /* x86 returns the negative "real indefinite" QNaN for invalid operations; ARM returns a positive one. */

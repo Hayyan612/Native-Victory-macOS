@@ -308,6 +308,24 @@ void rt_cpuid(u32 leaf, u32 sub, u32 *a, u32 *b, u32 *c, u32 *d) {
   }
 }
 u64 rt_xgetbv(u32 index) { return index == 0 ? 7 : 0; } /* x87 | SSE | AVX */
+
+/* ---- MXCSR ----
+ * Kept per thread as written (a new thread starts at the Windows default, 0x1f80). RC (bits 13-14: nearest, down, up,
+ * toward zero) becomes FPCR.RMode (nearest, up, down, toward zero: down and up swap) and FTZ (bit 15) or DAZ
+ * (bit 6) becomes FPCR.FZ. FZ flushes denormal inputs and results both, so FTZ or DAZ alone is approximated by
+ * both (the usual setting is both, 0x9fc0). Exception flags and masks are not modelled: stmxcsr gives the value
+ * last written. The FPCR setting applies to host code the thread runs too, as MXCSR does on x86. */
+static __thread u32 tl_mxcsr = 0x1f80;
+void rt_ldmxcsr(u32 v) {
+  tl_mxcsr = v;
+#ifdef __aarch64__
+  static const u64 rmode[4] = { 0, 2, 1, 3 }; /* x86 RC to ARM RMode */
+  u64 fpcr = __builtin_arm_rsr64("fpcr");
+  fpcr = (fpcr & ~((3ull << 22) | (1ull << 24))) | rmode[(v >> 13) & 3] << 22 | (u64)((v & 0x8040) != 0) << 24;
+  __builtin_arm_wsr64("fpcr", fpcr);
+#endif
+}
+u32 rt_stmxcsr(void) { return tl_mxcsr; }
 /* One tick per nanosecond, the same 1 GHz the HLE reports for the performance counter. */
 u64 rt_rdtsc(void) { return clock_gettime_nsec_np(CLOCK_UPTIME_RAW); }
 
